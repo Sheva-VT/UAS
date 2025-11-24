@@ -1,0 +1,14 @@
+/* dashboard/style.css */
+:root{
+  --blue:#0b63d5;
+  --light:#f6fbff;
+  --muted:#6b7280;
+}
+body{font-family:Inter,system-ui,Arial;background:var(--light);color:#0b1724;margin:0;padding:20px}
+.container{max-width:1000px;margin:0 auto;background:white;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(11,99,213,0.08)}
+header h1{color:var(--blue);margin:0 0 12px}
+#controls{display:flex;gap:8px;margin-bottom:12px}
+button{background:var(--blue);color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f1f7ff;padding:10px;text-align:left}
+tbody td{padding:10px;border-top:1px solid #eef3ff}

@@ -1,0 +1,55 @@
+<!-- dashboard/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Arsip Pembukuan</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Firebase CDN (modular) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      // ... other config
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.fetchReceipts = async function() {
+      const q = query(collection(db, "receipts"), orderBy("date", "desc"));
+      const snap = await getDocs(q);
+      const arr = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      return arr;
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header><h1>Arsip Pembukuan</h1></header>
+    <section id="controls">
+      <button id="refresh">Refresh</button>
+      <button id="print">Print Laporan</button>
+    </section>
+
+    <section id="summary">
+      <div>Total: <span id="totalAmount">0</span></div>
+      <canvas id="chart" width="600" height="250"></canvas>
+    </section>
+
+    <section id="table">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Item</th><th>Kategori</th><th>Subtotal</th><th>Aksi</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
